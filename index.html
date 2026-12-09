@@ -672,7 +672,7 @@
           <p>作ってほしい素材に投票してください。<b>選べるのは最大7つまでです</b>（本番制作に進むのが上位7案なので、選択の上限も7つに揃えています）。<b>ログインは不要で、お名前はタップで選ぶだけです（文字入力は不要）</b> ― お名前ごとに最新の回答を有効票とします。票は自動で集計され、投票数ランキングの<b>上位7案が本番制作</b>に進みます。2000mm（省スペース）・3000mm（標準）の両区分とも、投票はこの共通フォームで受け付けます。このボードのサンプルとレイヤーは<b>試作版</b>で、本番では2160×3840pxで作り直し・仕上げをして納品します。</p>
         </div>
         <div class="vote-frame">
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeQMIAjkw1DIpCEYrEWr_P29K7HI4VU-CksFvlcxAomEy_6hA/viewform?embedded=true" title="X3素材 制作投票フォーム（推薦10案）" loading="lazy">投票フォームを読み込んでいます…</iframe>
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeQMIAjkw1DIpCEYrEWr_P29K7HI4VU-CksFvlcxAomEy_6hA/viewform?embedded=true" title="X3素材 制作投票フォーム（推薦10案）">投票フォームを読み込んでいます…</iframe>
         </div>
         <p class="vote-alt">フォームが表示されない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSeQMIAjkw1DIpCEYrEWr_P29K7HI4VU-CksFvlcxAomEy_6hA/viewform" target="_blank" rel="noopener">投票フォームを別画面で開く</a>からも投票できます。</p>
         <div class="ranking" aria-label="現在の投票ランキング">
@@ -956,7 +956,7 @@
         if (idea.img) {
           visual =
             '<div class="frame">' +
-              '<img class="main-img" src="' + idea.img + '" alt="' + esc(idea.title) + 'の完成イメージ（人なし）" loading="lazy" />' +
+              '<img class="main-img" src="' + idea.img + '" alt="' + esc(idea.title) + 'の完成イメージ（人なし）" />' +
               '<div class="img-toggle" role="group" aria-label="画像の切り替え">' +
                 '<button type="button" data-view="thumb" aria-pressed="true">完成イメージ</button>' +
                 '<button type="button" data-view="ref" aria-pressed="false">配置参考図</button>' +
@@ -1051,7 +1051,7 @@
       function layerViewer(idea) {
         var imgs = "";
         for (var k = idea.layers.length; k >= 1; k--) {
-          imgs += '<img class="lv-img" data-layer="' + k + '" src="' + ((window.__LV || {})['an' + idea.no + '-l' + k] || '') + '" alt="' + esc(idea.title) + 'のレイヤーL' + k + '：' + esc(idea.layers[k - 1][1]) + '" loading="lazy" />';
+          imgs += '<img class="lv-img" data-layer="' + k + '" src="' + ((window.__LV || {})['an' + idea.no + '-l' + k] || '') + '" alt="' + esc(idea.title) + 'のレイヤーL' + k + '：' + esc(idea.layers[k - 1][1]) + '" />';
         }
         var toggles = "";
         var solos = "";
@@ -1159,7 +1159,7 @@
         t.innerHTML =
           '<span class="t-img">' +
             (idea.img
-              ? '<img src="' + idea.img + '" alt="" loading="lazy" />'
+              ? '<img src="' + idea.img + '" alt="" />'
               : '<span class="t-noimg">案' + idea.no + '</span>') +
             '<span class="dotst' + (idea.status === "done" ? " done" : "") + '"></span>' +
           '</span>' +
