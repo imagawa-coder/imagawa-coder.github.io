@@ -1326,9 +1326,20 @@
          video[data-pv] ごとに previews/{data-pv}.b64 を読み、Base64をデコードして
          video/mp4 の Blob URL を src に設定する。失敗時は静止画のまま何もしない。 */
       (function () {
-        function loadPreview(video) {
+        function loadPreview(video, index) {
           var pv = video.getAttribute("data-pv");
           if (!pv) return;
+          var pvShiftDone = false;
+          video.addEventListener("loadedmetadata", function () {
+            if (pvShiftDone) return;
+            pvShiftDone = true;
+            try {
+              var d = video.duration;
+              if (isFinite(d) && d > 0) {
+                video.currentTime = (index * 0.28) % d;
+              }
+            } catch (e) {}
+          });
           video.addEventListener("canplay", function () {
             video.dataset.pvReady = "1";
             if (!video.classList.contains("pv-suppressed")) {
